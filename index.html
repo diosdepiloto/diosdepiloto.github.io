@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>diosdepiloto · juegos, mods y addons</title>
+<meta name="description" content="diosdepiloto: Dungeon's Melodies, Fresh Cutz y The High Tactics en itch.io, Copa a Copa para Brawl Stars, y más juegos y addons en desarrollo.">
+<meta name="theme-color" content="#120A04">
+<meta property="og:title" content="diosdepiloto · juegos, mods y addons">
+<meta property="og:description" content="Juegos en itch.io, Copa a Copa para Brawl Stars y shorts en YouTube.">
+<meta property="og:image" content="https://diosdepiloto.github.io/img/avatar.png">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
+<style>
+:root { --fondo: #120A04; --tarjeta: #1E130A; --tarjeta2: #26180C; --linea: #3A2815; --texto: #F6EAD2; --suave: #BFA98A; --oro: #E9B949; }
+* { box-sizing: border-box; }
+html { background: var(--fondo); }
+body { margin: 0; min-height: 100vh; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--texto); line-height: 1.5;
+  background: radial-gradient(900px 520px at 50% -10%, #3A220C 0%, transparent 70%), var(--fondo); }
+main { max-width: 600px; margin: 0 auto; padding: 1.4rem 1rem 2.5rem; }
+a { color: var(--oro); }
+
+/* ---------- cabecera: banner y moneda del canal ---------- */
+.cab { text-align: center; margin-bottom: 1.6rem; }
+.banner { display: block; width: 100%; aspect-ratio: 3.4 / 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--linea); }
+.perfil { position: relative; }
+/* botón del canal: a la derecha de la moneda, bajo el banner; dorado como la moneda */
+.canal { position: absolute; right: 6px; top: calc(100% + 12px); z-index: 1; display: inline-flex; align-items: center; gap: .5rem; padding: .32rem .85rem .32rem .34rem;
+  border-radius: 99px; text-decoration: none; color: #2A1606; background: linear-gradient(180deg, #F7D77A 0%, #E9B949 55%, #C68E2B 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(90,50,10,.35), 0 0 0 1px #6B4A1F, 0 6px 16px -6px rgba(233,185,73,.55);
+  transition: transform .15s, box-shadow .15s, filter .15s; }
+.canal:hover, .canal:focus-visible { transform: translateY(-2px); filter: brightness(1.06); outline: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 -2px 0 rgba(90,50,10,.35), 0 0 0 2px var(--oro), 0 10px 22px -8px rgba(233,185,73,.7); }
+.canal-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #F7D77A; background: #2A1606; box-shadow: inset 0 0 0 2px #8A5D22; }
+.canal-ico svg { margin-left: 2px; }
+.canal-txt { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
+.canal-txt b { font-size: .9rem; letter-spacing: .01em; }
+.canal-txt small { font-size: .68rem; font-weight: 600; opacity: .78; }
+.avatar { display: block; width: 96px; height: 96px; margin: -34px auto .5rem; border-radius: 50%; border: 4px solid var(--fondo); background: var(--fondo); position: relative; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.1rem; color: var(--oro); margin: 0; letter-spacing: .01em; }
+.cab p { margin: .2rem 0 0; color: var(--suave); }
+.cab .lema { font-size: .92rem; margin-top: .35rem; }
+.cab .corona { display: block; margin: .75rem auto 0; opacity: .95; }
+.cab .corona + .lema { margin-top: .25rem; }
+
+h2 { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--oro); margin: 1.9rem 0 .7rem; }
+.lista { display: grid; gap: .7rem; }
+
+/* ---------- tarjetas que se despliegan ---------- */
+.item { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; transition: border-color .15s; }
+.item:hover, .item[open] { border-color: #6B4A1F; }
+.item[open] { background: var(--tarjeta2); }
+.item summary { list-style: none; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 20px; gap: .9rem; align-items: center; padding: .8rem 1rem; cursor: pointer; }
+.item summary::-webkit-details-marker { display: none; }
+.item summary:focus-visible { outline: 2px solid var(--oro); outline-offset: -2px; border-radius: 18px; }
+.mini { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: top; background: var(--linea); display: block; }
+.mini.ico { display: grid; place-items: center; }
+.txt { display: flex; flex-direction: column; min-width: 0; }
+.txt b { font-size: 1.04rem; }
+.txt span { color: var(--suave); font-size: .88rem; }
+.est { font-size: .72rem; font-weight: 600; padding: .2rem .6rem; border-radius: 99px; white-space: nowrap; }
+.est.ok { background: #16301C; color: #6FD99A; }
+.est.dev { background: #33260C; color: #F0C24B; }
+.est.web { background: #1D2440; color: #9DB2FF; }
+.est.yt { background: #3A1414; color: #FF8A8A; }
+.flecha { width: 20px; height: 20px; color: var(--suave); transition: transform .2s; }
+.item[open] .flecha { transform: rotate(180deg); color: var(--oro); }
+.mas { padding: 0 1rem 1.1rem; }
+.mas p { margin: 0 0 .7rem; color: #E6D6B8; font-size: .95rem; }
+.mas ul.puntos { margin: 0 0 .8rem; padding-left: 1.1rem; color: #E6D6B8; font-size: .93rem; }
+.mas ul.puntos li { margin: .15rem 0; }
+.fotos { display: flex; gap: .6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .3rem; margin: 0 0 .9rem; scrollbar-width: thin; }
+.fotos button, .fotos a { flex: none; scroll-snap-align: start; padding: 0; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; background: var(--linea); cursor: zoom-in; }
+.fotos a { cursor: pointer; }
+.fotos img { display: block; height: 190px; width: auto; }
+.botones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.boton { display: inline-flex; align-items: center; gap: .4rem; padding: .55rem 1rem; border-radius: 99px; background: var(--oro); color: #1E1206; font-weight: 700; font-size: .9rem; text-decoration: none; }
+.boton.alt { background: transparent; color: var(--oro); border: 1px solid #6B4A1F; }
+.boton:hover { filter: brightness(1.08); }
+.nota { font-size: .8rem !important; color: var(--suave) !important; margin-top: .7rem !important; }
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .3rem; padding: 0; list-style: none; }
+.chips li { font-size: .82rem; border: 1px solid var(--linea); border-radius: 99px; padding: .2rem .7rem; }
+
+/* ---------- ver una captura en grande ---------- */
+dialog.grande { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+dialog.grande::backdrop { background: rgba(8, 4, 1, .86); }
+dialog.grande img { display: block; max-width: 94vw; max-height: 86vh; border-radius: 14px; }
+dialog.grande button { display: block; margin: .6rem auto 0; padding: .45rem 1.1rem; border-radius: 99px; border: 1px solid #6B4A1F; background: var(--tarjeta); color: var(--texto); font: inherit; cursor: pointer; }
+
+footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top: 2.4rem; }
+@media (max-width: 440px) {
+  .canal { right: 2px; top: calc(100% + 10px); gap: .35rem; padding: .2rem .62rem .2rem .22rem; }
+  .canal-ico { width: 24px; height: 24px; }
+  .canal-ico svg { width: 11px; height: 11px; }
+  .canal-txt b { font-size: .76rem; }
+  .canal-txt small { display: none; }
+  .item summary { grid-template-columns: 48px minmax(0, 1fr) 18px; gap: .75rem; }
+  .item summary .est { grid-column: 2; grid-row: 2; justify-self: start; }
+  .item summary .flecha { grid-column: 3; grid-row: 1 / 3; }
+  .mini { width: 48px; height: 48px; grid-row: 1 / 3; }
+  .fotos img { height: 160px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="cab">
+    <div class="perfil">
+      <img class="banner" src="img/banner.jpg" alt="">
+      <a class="canal" href="https://www.youtube.com/@diosdepiloto" target="_blank" rel="noopener" aria-label="Canal de YouTube de diosdepiloto">
+        <span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+        <span class="canal-txt"><b>YouTube</b><small>@diosdepiloto</small></span>
+      </a>
+    </div>
+    <img class="avatar" src="img/avatar.png" alt="" width="104" height="104">
+    <h1>diosdepiloto</h1>
+    <p>Juegos, mods y addons</p>
+    <svg class="corona" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true" fill="none" stroke="#E9B949" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 15.5 3.5 6.5l6 4.5L15 3.5l5.5 7.5 6-4.5-1.5 9z"/>
+      <path d="M5.5 18h19"/>
+      <circle cx="3.5" cy="5" r="1.1" fill="#E9B949"/><circle cx="15" cy="2" r="1.1" fill="#E9B949"/><circle cx="26.5" cy="5" r="1.1" fill="#E9B949"/>
+    </svg>
+    <p class="lema">«Pásatelo bien, aquí o donde sea, pero pásatelo bien»</p>
+  </header>
+
+  <h2>Juegos</h2>
+  <div class="lista">
+    <details class="item" name="tarjeta">
+      <summary>
+        <img class="mini" src="img/dungeon-portada.jpg" alt="">
+        <span class="txt"><b>Dungeon's Melodies</b><span>Compón música lo-fi mientras tu bardo limpia la mazmorra.</span></span>
+        <span class="est ok">Disponible</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="mas">
+        <p>Un sintetizador lo-fi de 8 bits en el que cada nota que tocas es un ataque del bardo contra los monstruos de la mazmorra: slimes, murciélagos, esqueletos, el Espectro, el Caballero con escudo y el Rey Slime.</p>
+        <ul class="puntos">
+          <li>8 modos de mazmorra con su sonido: chillhop, folk medieval, chiptune, trap, synthwave, ambient, boom bap y vaporwave.</li>
+          <li>Acordes de 3 notas: doble daño y atraviesan escudos.</li>
+          <li>Se toca con el teclado del ordenador, el mini piano de la pantalla o un teclado MIDI.</li>
+          <li>También es un plugin VST3 gratis para Windows (FL Studio, Ableton y otros DAW).</li>
+        </ul>
+        <div class="fotos">
+          <button type="button" data-grande="img/dungeon-portada.jpg" aria-label="Ver la portada en grande"><img src="img/dungeon-portada.jpg" alt="Portada de Dungeon's Melodies" loading="lazy"></button>
+          <button type="button" data-grande="img/dungeon-juego.jpg" aria-label="Ver la partida en grande"><img src="img/dungeon-juego.jpg" alt="El bardo contra los monstruos, con las perillas del sintetizador" loading="lazy"></button>
+        </div>
+        <div class="botones">
+          <a class="boton" href="https://diosdepiloto.itch.io/dungeonsmelodies" target="_blank" rel="noopener">▶ Jugar en el navegador</a>
+          <a class="boton alt" href="https://diosdepiloto.itch.io/dungeonsmelodies" target="_blank" rel="noopener">Descargar el VST3</a>
+        </div>
+        <p class="nota">El botón para descargar el VST3 está en la propia página del juego, en itch.io.</p>
+      </div>
+    </details>
+
+    <details class="item" name="tarjeta">
+      <summary>
+        <img class="mini" src="img/fresh-portada.jpg" alt="">
+        <span class="txt"><b>Fresh Cutz</b><span>Tu barbería hip-hop en Brooklyn, 1994.</span></span>
+        <span class="est dev">En desarrollo</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="mas">
+        <p>Acabas de abrir una barbería pequeña en la cuadra: suena boom bap en la radio, el tren pasa por la ventana y el casero quiere su dinero al final de cada día. Lee el ticket de cada cliente y hazle el corte que pide. Eso sí: lo cortado, cortado está.</p>
+        <ul class="puntos">
+          <li>Beats boom bap generados en tiempo real, con crujido de vinilo.</li>
+          <li>6 herramientas, 9 cortes, 6 barbas, tintes y diseños.</li>
+          <li>Eventos diarios, alquiler que sube, propinas y respeto del barrio.</li>
+          <li>Mejoras y 5 estilos para el local… y una recreativa con Dungeon's Melodies.</li>
+        </ul>
+        <div class="fotos">
+          <button type="button" data-grande="img/fresh-portada.jpg" aria-label="Ver la portada en grande"><img src="img/fresh-portada.jpg" alt="Portada de Fresh Cutz en la barbería" loading="lazy"></button>
+          <button type="button" data-grande="img/fresh-juego.jpg" aria-label="Ver la barbería en grande"><img src="img/fresh-juego.jpg" alt="La barbería abierta con clientes esperando" loading="lazy"></button>
+          <button type="button" data-grande="img/fresh-diario.jpg" aria-label="Ver el periódico del día en grande"><img src="img/fresh-diario.jpg" alt="The Daily Fade, el periódico de cada día" loading="lazy"></button>
+        </div>
+        <div class="botones"><a class="boton" href="https://diosdepiloto.itch.io/fresh-cutz" target="_blank" rel="noopener">▶ Jugar en el navegador</a></div>
+        <p class="nota">Todavía en desarrollo: ya se puede jugar, pero irá cambiando.</p>
+      </div>
+    </details>
+
+    <details class="item" name="tarjeta">
+      <summary>
+        <img class="mini" src="img/tactics-portada.jpg" alt="">
+        <span class="txt"><b>The High Tactics</b><span>RPG táctico para gente tranquila.</span></span>
+        <span class="est dev">En desarrollo</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="mas">
+        <p>En el Valle Humeante nadie tiene prisa… hasta que el Gran Prohibidor decide prohibirlo todo. Dirige al Clan Nube Verde en un RPG táctico por turnos al estilo de las portátiles de 32 bits, con un Juez que dicta una ley en cada combate: rómpela y verás tarjeta amarilla.</p>
+        <ul class="puntos">
+          <li>Mapas isométricos con alturas y ataques por la espalda.</li>
+          <li>Un clan de cinco personajes, cada uno con sus habilidades.</li>
+          <li>Mapa del mundo, tienda, mejoras, niveles y encargos.</li>
+          <li>Se juega con teclado o con un mando de portátil en la pantalla del móvil.</li>
+        </ul>
+        <div class="fotos">
+          <button type="button" data-grande="img/tactics-portada.jpg" aria-label="Ver la portada en grande"><img src="img/tactics-portada.jpg" alt="Portada de The High Tactics con el clan y los enemigos" loading="lazy"></button>
+        </div>
+        <div class="botones"><a class="boton" href="https://diosdepiloto.itch.io/the-high-tactics" target="_blank" rel="noopener">▶ Jugar en el navegador</a></div>
+        <p class="nota">Todavía en desarrollo. Juego de humor y ficción para mayores de 18 años.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2>Para jugadores</h2>
+  <div class="lista">
+    <details class="item" name="tarjeta">
+      <summary>
+        <img class="mini" src="img/copa-logo.png" alt="">
+        <span class="txt"><b>Copa a Copa</b><span>Tu compañero para Brawl Stars.</span></span>
+        <span class="est web">Web</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="mas">
+        <p>Pon tu tag y mira tus datos de Brawl Stars:</p>
+        <ul class="puntos">
+          <li>Tus metas, copas y prestigios, brawler a brawler.</li>
+          <li>Qué jugar ahora, según tus partidas y lo que funciona entre los pros.</li>
+          <li>Retos del día, rachas y tus últimas partidas.</li>
+          <li>El meta, los mapas, tu club y pros en directo.</li>
+        </ul>
+        <div class="fotos">
+          <button type="button" data-grande="img/copa-hoy.jpg" aria-label="Ver la pantalla Hoy en grande"><img src="img/copa-hoy.jpg" alt="Pantalla Hoy de Copa a Copa" loading="lazy"></button>
+          <button type="button" data-grande="img/copa-brawlers.jpg" aria-label="Ver la pantalla Brawlers en grande"><img src="img/copa-brawlers.jpg" alt="Lista de brawlers con su progreso" loading="lazy"></button>
+        </div>
+        <div class="botones"><a class="boton" href="/copa-a-copa/">Abrir Copa a Copa</a></div>
+        <p class="nota">Gratis y sin anuncios. Web de fan: no está afiliada a Supercell.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <h2>En el taller</h2>
+  <div class="lista">
+    <details class="item" name="tarjeta">
+      <summary>
+        <span class="mini ico" style="background:#6B4A1F"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#F6EAD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></svg></span>
+        <span class="txt"><b>Más juegos, mods y addons</b><span>Lo que está en marcha.</span></span>
+        <span class="est dev">Próximamente</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="mas">
+        <p>Además de lo que ya se puede jugar, hay más en marcha. Irá apareciendo aquí cuando esté listo.</p>
+        <ul class="chips"><li>CannaClub</li><li>Pool Tournament</li><li>WoW AddOns</li><li>y más</li></ul>
+      </div>
+    </details>
+  </div>
+
+  <footer>© 2026 diosdepiloto</footer>
+</main>
+
+<dialog class="grande" id="grande" aria-label="Captura en grande"><img src="" alt=""><button type="button">Cerrar</button></dialog>
+<script>
+// Capturas en grande y, en navegadores sin «name» en <details>, una sola tarjeta abierta a la vez.
+(() => {
+  const dlg = document.getElementById("grande"), img = dlg.querySelector("img");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-grande]");
+    if (b) { img.src = b.dataset.grande; img.alt = (b.querySelector("img") || {}).alt || ""; dlg.showModal(); return; }
+    if (e.target === dlg || e.target.closest("dialog.grande button")) dlg.close();
+  });
+  const items = [...document.querySelectorAll("details.item")];
+  items.forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+  }));
+})();
+</script>
+</body>
+</html>
