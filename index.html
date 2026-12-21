@@ -24,8 +24,8 @@ a { color: var(--oro); }
 .cab { text-align: center; margin-bottom: 1.6rem; }
 .banner { display: block; width: 100%; aspect-ratio: 3.4 / 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--linea); }
 .perfil { position: relative; }
-/* botón del canal: a la derecha de la moneda y cerca de ella, a media altura entre la moneda y el nombre; dorado como la moneda */
-.canal { position: absolute; left: calc(50% + 110px); top: calc(100% + 50px); z-index: 1; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .48rem .15rem .16rem;
+/* botón del canal: a la derecha de la moneda y cerca de ella; su centro, a media altura entre el centro de la moneda y el nombre; dorado como la moneda */
+.canal { position: absolute; left: calc(50% + 110px); top: calc(100% + 43px); z-index: 1; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .48rem .15rem .16rem;
   border-radius: 99px; text-decoration: none; color: #2A1606; background: linear-gradient(180deg, #F7D77A 0%, #E9B949 55%, #C68E2B 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(90,50,10,.35), 0 0 0 1px #6B4A1F, 0 6px 16px -6px rgba(233,185,73,.55);
   transition: transform .15s, box-shadow .15s, filter .15s; }
@@ -40,8 +40,8 @@ a { color: var(--oro); }
 h1 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.1rem; color: var(--oro); margin: 0; letter-spacing: .01em; }
 .cab p { margin: .2rem 0 0; color: var(--suave); }
 .cab .lema { font-size: .92rem; margin-top: .35rem; }
-.cab .corona { display: block; margin: .75rem auto 0; opacity: .95; }
-.cab .corona + .lema { margin-top: .25rem; }
+.cab .corona { display: block; margin: 9px auto 0; opacity: .95; } /* mismo espacio arriba y abajo */
+.cab .corona + .lema { margin-top: 9px; }
 
 h2 { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--oro); margin: 1.9rem 0 .7rem; }
 .lista { display: grid; gap: .7rem; }
@@ -118,7 +118,7 @@ footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top:
     <img class="avatar" src="img/avatar.png" alt="" width="104" height="104">
     <h1>diosdepiloto</h1>
     <p>Juegos, mods y addons</p>
-    <svg class="corona" viewBox="0 0 30 20" width="30" height="20" aria-hidden="true" fill="none" stroke="#E9B949" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="corona" viewBox="0 0 30 20" width="27" height="18" aria-hidden="true" fill="none" stroke="#E9B949" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 15.5 3.5 6.5l6 4.5L15 3.5l5.5 7.5 6-4.5-1.5 9z"/>
       <path d="M5.5 18h19"/>
       <circle cx="3.5" cy="5" r="1.1" fill="#E9B949"/><circle cx="15" cy="2" r="1.1" fill="#E9B949"/><circle cx="26.5" cy="5" r="1.1" fill="#E9B949"/>
