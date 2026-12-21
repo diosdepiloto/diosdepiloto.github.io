@@ -22,10 +22,10 @@ a { color: var(--oro); }
 
 /* ---------- cabecera: banner y moneda del canal ---------- */
 .cab { text-align: center; margin-bottom: 1.6rem; }
-.banner { display: block; width: 100%; aspect-ratio: 3.4 / 1; object-fit: cover; border-radius: 18px; border: 1px solid var(--linea); }
+.banner { display: block; width: 100%; height: auto; aspect-ratio: 1529 / 228; object-fit: cover; border-radius: 14px; border: 1px solid var(--linea); } /* el banner entero, como lo enseña YouTube */
 .perfil { position: relative; }
 /* botón del canal: a la derecha de la moneda y cerca de ella; su centro, a media altura entre el centro de la moneda y el nombre; dorado como la moneda */
-.canal { position: absolute; left: calc(50% + 110px); top: calc(100% + 43px); z-index: 1; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .48rem .15rem .16rem;
+.canal { position: absolute; left: calc(50% + 110px); top: calc(100% + 91px); z-index: 1; display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .48rem .15rem .16rem;
   border-radius: 99px; text-decoration: none; color: #2A1606; background: linear-gradient(180deg, #F7D77A 0%, #E9B949 55%, #C68E2B 100%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(90,50,10,.35), 0 0 0 1px #6B4A1F, 0 6px 16px -6px rgba(233,185,73,.55);
   transition: transform .15s, box-shadow .15s, filter .15s; }
@@ -36,7 +36,13 @@ a { color: var(--oro); }
 .canal-txt { display: flex; flex-direction: column; line-height: 1.05; text-align: left; }
 .canal-txt b { font-size: .6rem; letter-spacing: .01em; }
 .canal-txt small { font-size: .48rem; font-weight: 600; opacity: .78; }
-.avatar { display: block; width: 96px; height: 96px; margin: -34px auto .5rem; border-radius: 50%; border: 4px solid var(--fondo); background: var(--fondo); position: relative; }
+.avatar { display: block; width: 96px; height: 96px; margin: 14px auto .5rem; border-radius: 50%; border: 4px solid var(--fondo); background: var(--fondo); position: relative;
+  box-shadow: 0 0 0 2px var(--oro); transition: box-shadow .15s, filter .15s; }
+/* la moneda es un botón: recarga la página y vuelve arriba */
+.avatar-enlace { display: block; width: max-content; margin: 0 auto; border-radius: 50%; }
+.avatar-enlace .avatar { cursor: pointer; }
+.avatar-enlace:hover .avatar, .avatar-enlace:focus-visible .avatar { filter: brightness(1.08); box-shadow: 0 0 0 2px var(--oro), 0 0 18px 2px rgba(233,185,73,.45); }
+.avatar-enlace:focus-visible { outline: none; }
 h1 { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 2.1rem; color: var(--oro); margin: 0; letter-spacing: .01em; }
 .cab p { margin: .2rem 0 0; color: var(--suave); }
 .cab .lema { font-size: .92rem; margin-top: .35rem; }
@@ -52,6 +58,10 @@ h2 { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform:
 .item[open] { background: var(--tarjeta2); }
 .item summary { list-style: none; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto auto 20px; gap: .9rem; align-items: center; padding: .8rem 1rem; cursor: pointer; }
 .item summary::-webkit-details-marker { display: none; }
+/* tarjeta que es un enlace (otros universos): mismo aspecto que las tarjetas desplegables */
+a.item.enlace { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 32px 20px; gap: .9rem; align-items: center; padding: .8rem 1rem; color: var(--texto); text-decoration: none; }
+a.item.enlace:hover .ir, a.item.enlace:focus-visible .ir { background: var(--oro); color: #1E1206; border-color: var(--oro); }
+a.item.enlace:focus-visible { outline: 2px solid var(--oro); outline-offset: -2px; }
 .item summary:focus-visible { outline: 2px solid var(--oro); outline-offset: -2px; border-radius: 18px; }
 .mini { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; object-position: top; background: var(--linea); display: block; }
 .mini.ico { display: grid; place-items: center; }
@@ -91,7 +101,7 @@ dialog.grande button { display: block; margin: .6rem auto 0; padding: .45rem 1.1
 
 footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top: 2.4rem; }
 @media (max-width: 440px) {
-  .canal { left: auto; right: 2px; top: calc(100% + 10px); gap: .3rem; padding: .16rem .5rem .16rem .18rem; }
+  .canal { left: auto; right: 2px; top: calc(100% + 54px); gap: .3rem; padding: .16rem .5rem .16rem .18rem; }
   .canal-ico { width: 19px; height: 19px; }
   .canal-ico svg { width: 9px; height: 9px; }
   .canal-txt b { font-size: .66rem; }
@@ -100,6 +110,9 @@ footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top:
   .item summary .est { grid-column: 2; grid-row: 2; justify-self: start; }
   .item summary .ir { grid-column: 3; grid-row: 1 / 3; width: 30px; height: 30px; }
   .item summary .flecha { grid-column: 4; grid-row: 1 / 3; }
+  a.item.enlace { grid-template-columns: 48px minmax(0, 1fr) 30px 18px; gap: .6rem .7rem; }
+  a.item.enlace .est { grid-column: 2; grid-row: 2; justify-self: start; }
+  a.item.enlace .ir { grid-column: 3; grid-row: 1 / 3; width: 30px; height: 30px; }
   .mini { width: 48px; height: 48px; grid-row: 1 / 3; }
   .fotos img { height: 160px; }
 }
@@ -115,9 +128,9 @@ footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top:
         <span class="canal-txt"><b>YouTube</b><small>@diosdepiloto</small></span>
       </a>
     </div>
-    <img class="avatar" src="img/avatar.png" alt="" width="104" height="104">
+    <a class="avatar-enlace" href="./" aria-label="Volver al inicio y recargar" title="Volver al inicio"><img class="avatar" src="img/avatar.png" alt="" width="104" height="104"></a>
     <h1>diosdepiloto</h1>
-    <p>Juegos, mods y addons</p>
+    <p>Juegos, apps y addons</p>
     <svg class="corona" viewBox="0 0 30 20" width="27" height="18" aria-hidden="true" fill="none" stroke="#E9B949" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 15.5 3.5 6.5l6 4.5L15 3.5l5.5 7.5 6-4.5-1.5 9z"/>
       <path d="M5.5 18h19"/>
@@ -254,10 +267,31 @@ footer { text-align: center; color: var(--suave); font-size: .78rem; margin-top:
     </details>
   </div>
 
+  <h2>Otros universos</h2>
+  <div class="lista">
+    <a class="item enlace" href="https://youniverseslab.github.io" target="_blank" rel="noopener">
+      <span class="mini ico" style="background:#231C45"><svg viewBox="0 0 120 120" width="40" height="40" aria-hidden="true"><g transform="translate(60 60) rotate(-18)"><path d="M -48.6 0 A 48.6 13.2 0 0 1 48.6 0" fill="none" stroke="#F6EAD2" stroke-width="5" stroke-linecap="round"/></g><circle cx="60" cy="60" r="30" fill="#6C5CE7"/><path d="M 51.6 47.4 L 73.8 60 L 51.6 72.6 Z" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><g transform="translate(60 60) rotate(-18)"><path d="M -48.6 0 A 48.6 13.2 0 0 0 48.6 0" fill="none" stroke="#F6EAD2" stroke-width="5" stroke-linecap="round"/><circle cx="34.99" cy="-9.24" r="5.4" fill="#F6EAD2"/></g></svg></span>
+      <span class="txt"><b>YOUNIVERSES Lab</b><span>Herramientas y apps gratis para creadores.</span></span>
+      <span class="est web">Web</span>
+      <span class="ir" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
   <footer>© 2026 diosdepiloto</footer>
 </main>
 
 <dialog class="grande" id="grande" aria-label="Captura en grande"><img src="" alt=""><button type="button">Cerrar</button></dialog>
+<script>
+// Al recargar (con F5 o pulsando la moneda) la página vuelve siempre arriba del todo, sin ir a ningún apartado.
+(() => {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const arriba = () => { if (location.hash) history.replaceState(null, "", location.pathname + location.search); scrollTo(0, 0); };
+  const nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {};
+  if (nav.type === "reload") { arriba(); addEventListener("load", arriba); }
+  document.querySelector(".avatar-enlace").addEventListener("click", (e) => { e.preventDefault(); arriba(); location.reload(); });
+})();
+</script>
 <script>
 // Capturas en grande y, en navegadores sin «name» en <details>, una sola tarjeta abierta a la vez.
 (() => {
